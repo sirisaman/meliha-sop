@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meliha Dairy Farm — SOP Master Handbook 2026</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* HOME-ONLY STYLES */
+.hero{min-height:100vh;background:linear-gradient(148deg,#08160e 0%,#0f2318 40%,#172d1f 70%,#1e3828 100%);display:flex;align-items:center;padding:80px 24px 60px;position:relative;overflow:hidden}
+.hero-dots{position:absolute;inset:0;opacity:.028;background-image:radial-gradient(circle at 1px 1px,#7cb957 1px,transparent 0);background-size:38px 38px}
+.hero-orb1{position:absolute;width:700px;height:700px;background:radial-gradient(circle,rgba(124,185,87,.08) 0,transparent 65%);top:-250px;right:-180px;pointer-events:none}
+.hero-orb2{position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(200,169,110,.06) 0,transparent 65%);bottom:-120px;left:-100px;pointer-events:none}
+.hero-inner{max-width:1080px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(200,169,110,.14);border:1px solid rgba(200,169,110,.32);color:var(--gold2);font-size:9.5px;font-weight:700;letter-spacing:2px;padding:4px 12px;border-radius:14px;text-transform:uppercase;margin-bottom:24px;animation:hfade .7s ease both}
+.hero-h1{font-family:'Playfair Display',serif;font-size:clamp(36px,5.5vw,66px);font-weight:900;color:#fff;line-height:1.04;animation:hfade .7s .1s ease both}
+.hero-h1 em{color:var(--lime);font-style:normal;display:block}
+.hero-ar{font-family:'Playfair Display',serif;font-size:20px;color:rgba(245,240,232,.3);margin-top:8px;animation:hfade .7s .15s ease both}
+.hero-div{width:48px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:22px 0;animation:hfade .7s .2s ease both}
+.hero-desc{font-size:15px;color:rgba(245,240,232,.6);line-height:1.82;margin-bottom:30px;animation:hfade .7s .25s ease both}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;animation:hfade .7s .3s ease both}
+.btn-p{background:var(--lime);color:var(--g);border:none;padding:12px 22px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.18s;font-family:'Sora',sans-serif}
+.btn-p:hover{background:var(--lime2);transform:translateY(-1px);box-shadow:0 6px 20px rgba(124,185,87,.32)}
+.btn-g{background:transparent;color:var(--cr);border:1px solid rgba(245,240,232,.22);padding:12px 22px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.18s;font-family:'Sora',sans-serif}
+.btn-g:hover{border-color:rgba(245,240,232,.45);background:rgba(245,240,232,.05)}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:11px;animation:hfade .7s .35s ease both}
+.hs{background:rgba(255,255,255,.04);border:1px solid rgba(124,185,87,.14);border-radius:var(--r2);padding:18px;transition:.22s}
+.hs:hover{background:rgba(124,185,87,.07);border-color:rgba(124,185,87,.28)}
+.hs-ic{font-size:22px;margin-bottom:8px}
+.hs-v{font-family:'Playfair Display',serif;font-size:32px;font-weight:900;color:var(--lime);line-height:1}
+.hs-l{font-size:10px;color:rgba(245,240,232,.42);margin-top:3px;letter-spacing:.4px}
+.hs-d{font-size:10.5px;color:rgba(245,240,232,.36);margin-top:5px;line-height:1.45}
+@keyframes hfade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.ceo-grid{display:grid;grid-template-columns:260px 1fr;gap:44px;align-items:start}
+.ceo-card{background:var(--g);border-radius:var(--r2);padding:28px 24px;color:#fff;position:sticky;top:74px;border:1px solid rgba(124,185,87,.15)}
+.ceo-av{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--lime),var(--gm));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:18px;font-weight:700;margin-bottom:14px;border:2px solid rgba(124,185,87,.3)}
+.ceo-name{font-family:'Playfair Display',serif;font-size:14.5px;font-weight:700;color:var(--cr);margin-bottom:3px}
+.ceo-role{font-size:10px;color:var(--lime);letter-spacing:.5px;margin-bottom:12px}
+.ceo-org{font-size:10.5px;color:rgba(245,240,232,.4);line-height:1.6;margin-bottom:18px}
+.ceo-seal{background:rgba(124,185,87,.1);border:1px solid rgba(124,185,87,.22);border-radius:7px;padding:9px 12px;display:flex;align-items:center;gap:9px}
+.ceo-seal-t{font-size:9.5px;color:var(--lime);font-weight:600;line-height:1.4}
+.msg-box{background:#fff;border-radius:var(--r2);padding:40px;border:1px solid var(--bd);box-shadow:var(--s2)}
+.msg-qm{font-family:'Playfair Display',serif;font-size:64px;line-height:.5;color:var(--lime);opacity:.22;float:left;margin-right:5px;margin-top:12px}
+.msg-body{font-size:14.5px;line-height:1.88;color:var(--tx)}
+.msg-body p{margin-bottom:16px}
+.msg-quote{background:var(--g);border-left:4px solid var(--lime);border-radius:0 8px 8px 0;padding:16px 20px;margin:22px 0;font-family:'Playfair Display',serif;font-size:15.5px;font-style:italic;color:var(--cr);line-height:1.55}
+.msg-sign{margin-top:24px;padding-top:18px;border-top:1px solid var(--bd);font-size:13px;color:var(--mu)}
+@media(max-width:820px){.hero-inner{grid-template-columns:1fr}.hero-stats{display:none}.ceo-grid{grid-template-columns:1fr}.ceo-card{position:static}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo">M</div>
+    <div><div class="nav-name">MELIHA DAIRY FARM</div><div class="nav-sub">SOP Master Handbook · 2026</div></div>
+  </a>
+  <div class="nav-links">
+    <a href="index.html" class="on">Home</a>
+    <a href="s1-biosecurity.html">I · Biosecurity</a>
+    <a href="s2-production.html">II · Production</a>
+    <a href="s3-genetics.html">III · Genetics</a>
+    <a href="s4-herdhealth.html">IV · Herd Health</a>
+    <a href="s5-infrastructure.html">V · Infrastructure</a>
+    <a href="team.html">Team</a>
+  </div>
+  <div class="nav-chip">🏆 Guinness Record</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-dots"></div>
+  <div class="hero-orb1"></div><div class="hero-orb2"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">🏆 World's Largest A2A2 Cattle Farm · Guinness World Record</div>
+      <h1 class="hero-h1">Meliha Dairy Farm <em>SOP Master Handbook</em></h1>
+      <div class="hero-ar">مزرعة مليحة للألبان</div>
+      <div class="hero-div"></div>
+      <p class="hero-desc">The official Standard Operating Procedures for Meliha Dairy Farm — a world-class A2A2 certified organic dairy operation under EKTIFA, Sharjah Government. Edition 1.0 · June 2026. Designed for staff training and daily operational reference.</p>
+      <div class="hero-btns">
+        <a href="s1-biosecurity.html" class="btn-p">📋 Browse SOPs</a>
+        <a href="team.html" class="btn-g">Meet the Team →</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hs"><div class="hs-ic">📋</div><div class="hs-v">31</div><div class="hs-l">SOPs</div><div class="hs-d">Covering every operational area of the farm</div></div>
+      <div class="hs"><div class="hs-ic">📄</div><div class="hs-v">198</div><div class="hs-l">Pages</div><div class="hs-d">Detailed procedures, checklists and records</div></div>
+      <div class="hs"><div class="hs-ic">🧬</div><div class="hs-v">A2A2</div><div class="hs-l">Certified</div><div class="hs-d">World-record A2A2 beta-casein organic herd</div></div>
+      <div class="hs"><div class="hs-ic">🌿</div><div class="hs-v">v1.0</div><div class="hs-l">Edition 2026</div><div class="hs-d">Reviewed and endorsed by CEO &amp; Farm Manager</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK NAV -->
+<div style="background:rgba(20,44,32,.98);padding:18px 24px;border-bottom:1px solid rgba(124,185,87,.1)">
+  <div style="max-width:1080px;margin:0 auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <span style="color:rgba(245,240,232,.35);font-size:9.5px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-right:6px">Sections</span>
+    <a href="s1-biosecurity.html" style="background:rgba(255,255,255,.06);border:1px solid rgba(124,185,87,.14);color:rgba(245,240,232,.65);font-size:10.5px;padding:5px 12px;border-radius:18px;transition:.18s;font-weight:500">🛡️ Biosecurity &amp; Governance</a>
+    <a href="s2-production.html" style="background:rgba(255,255,255,.06);border:1px solid rgba(124,185,87,.14);color:rgba(245,240,232,.65);font-size:10.5px;padding:5px 12px;border-radius:18px;transition:.18s;font-weight:500">🥛 Feeding &amp; Production</a>
+    <a href="s3-genetics.html" style="background:rgba(255,255,255,.06);border:1px solid rgba(124,185,87,.14);color:rgba(245,240,232,.65);font-size:10.5px;padding:5px 12px;border-radius:18px;transition:.18s;font-weight:500">🧬 Genetics &amp; Reproduction</a>
+    <a href="s4-herdhealth.html" style="background:rgba(255,255,255,.06);border:1px solid rgba(124,185,87,.14);color:rgba(245,240,232,.65);font-size:10.5px;padding:5px 12px;border-radius:18px;transition:.18s;font-weight:500">🐄 Herd Health</a>
+    <a href="s5-infrastructure.html" style="background:rgba(255,255,255,.06);border:1px solid rgba(124,185,87,.14);color:rgba(245,240,232,.65);font-size:10.5px;padding:5px 12px;border-radius:18px;transition:.18s;font-weight:500">🔧 Infrastructure</a>
+    <a href="team.html" style="background:rgba(255,255,255,.06);border:1px solid rgba(124,185,87,.14);color:rgba(245,240,232,.65);font-size:10.5px;padding:5px 12px;border-radius:18px;transition:.18s;font-weight:500">👥 Team</a>
+  </div>
+</div>
+
+<!-- OVERVIEW GRID -->
+<div class="section" id="overview">
+  <div class="wrap">
+    <div class="rv"><div class="eyebrow">Five-Section Framework</div><h2 class="h2">Complete Operations Coverage</h2><p class="lead">Organized into five sections covering every critical aspect of farm management — from biosecurity at the gate to milk quality in the tank.</p></div>
+    <div class="ov-grid rv2">
+      <a href="s1-biosecurity.html" class="ov-card" style="text-decoration:none">
+        <div class="ov-rom">SECTION I</div><div class="ov-icon">🛡️</div>
+        <div class="ov-title">Biosecurity, Compliance &amp; Governance</div>
+        <div class="ov-n">4</div><div class="ov-nl">SOPs</div>
+        <ul class="ov-list"><li>Farm Biosecurity</li><li>Antibiotic Control</li><li>Organic Feed Receiving</li><li>Animal Welfare</li></ul>
+      </a>
+      <a href="s2-production.html" class="ov-card" style="text-decoration:none">
+        <div class="ov-rom">SECTION II</div><div class="ov-icon">🥛</div>
+        <div class="ov-title">Feeding, Milk Production &amp; Lab</div>
+        <div class="ov-n">6</div><div class="ov-nl">SOPs</div>
+        <ul class="ov-list"><li>Feed Unit (3 sub-SOPs)</li><li>Milking Process</li><li>Parlour CIP</li><li>Delvo · Aflatoxin · IDEXX</li></ul>
+      </a>
+      <a href="s3-genetics.html" class="ov-card" style="text-decoration:none">
+        <div class="ov-rom">SECTION III</div><div class="ov-icon">🧬</div>
+        <div class="ov-title">Herd Mgmt, Reproduction &amp; Genetics</div>
+        <div class="ov-n">4</div><div class="ov-nl">SOPs</div>
+        <ul class="ov-list"><li>Heifer Breeding Policy</li><li>Semen Handling &amp; AI</li><li>Breeding &amp; Culling</li><li>Live Animal Selling</li></ul>
+      </a>
+      <a href="s4-herdhealth.html" class="ov-card" style="text-decoration:none">
+        <div class="ov-rom">SECTION IV</div><div class="ov-icon">🐄</div>
+        <div class="ov-title">Herd Health, Newborn &amp; Adult Herd</div>
+        <div class="ov-n">13</div><div class="ov-nl">SOPs</div>
+        <ul class="ov-list"><li>Animal Handling</li><li>Newborn Calves</li><li>Colostrum Management</li><li>Mastitis · Medics · Foot Bath</li><li>Drying Off · Vaccinations</li></ul>
+      </a>
+      <a href="s5-infrastructure.html" class="ov-card" style="text-decoration:none">
+        <div class="ov-rom">SECTION V</div><div class="ov-icon">🔧</div>
+        <div class="ov-title">Farm Infrastructure &amp; Support Services</div>
+        <div class="ov-n">4</div><div class="ov-nl">SOPs</div>
+        <ul class="ov-list"><li>Rotary Parlour Maintenance</li><li>Farm Maintenance Unit</li><li>Mechanic Workshop</li><li>STP Operations</li></ul>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- CEO MESSAGE -->
+<div class="section alt" id="ceo">
+  <div class="wrap">
+    <div class="ceo-grid rv">
+      <div>
+        <div class="ceo-card">
+          <div class="ceo-av">KT</div>
+          <div class="ceo-name">H.E. Dr. Eng. Khalifa Musabah Al Tunaiji</div>
+          <div class="ceo-role">Chief Executive Officer — EKTIFA</div>
+          <div class="ceo-org">Sharjah Agricultural and Livestock Production Establishment<br>Sharjah Government — UAE</div>
+          <div class="ceo-seal"><span>✅</span><div class="ceo-seal-t">Approved &amp; Endorsed<br>Edition 1.0 · June 2026</div></div>
+        </div>
+      </div>
+      <div class="msg-box">
+        <div class="eyebrow">Message from Leadership</div>
+        <h2 class="h2" style="margin-bottom:18px">CEO's Message</h2>
+        <div class="msg-body">
+          <div class="msg-qm">"</div>
+          <p>It is with immense pride that I present the Meliha Dairy Farm Standard Operating Procedures (SOP) Master Handbook. As the World Record holder for the largest A2A2 Cattle Farm, Meliha Dairy Farm stands as a flagship achievement of EKTIFA and a source of deep pride for the Emirate of Sharjah. This handbook is the operational foundation upon which that distinction is maintained — day after day, procedure by procedure.</p>
+          <p>Our mission at EKTIFA goes beyond production. We are entrusted by the Sharjah Government to advance food security, organic integrity, and the highest standards of animal welfare. The SOPs within this handbook — spanning milking, calf rearing, biosecurity, herd health, and farm maintenance — are the direct expression of that trust. Compliance is not a formality; it is the discipline that protects our animals, our people, our product, and our reputation.</p>
+          <div class="msg-quote">"Excellence is not a destination — it is a discipline we practice every single day."</div>
+          <p>I extend my sincere gratitude to Farm Manager Mr. Ayman Bushara and the entire operations team for their dedication in developing and validating each procedure. I urge every team member to treat this handbook as an essential daily guide — to follow it faithfully, apply it consistently, and contribute to its continuous improvement.</p>
+          <p>Together, we protect the quality of what we produce, the welfare of the animals in our care, the safety of our team, and the trust of the community we proudly serve.</p>
+        </div>
+        <div class="msg-sign">Thank you for your continued dedication to Meliha Dairy Farm and for making excellence your daily standard.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRINCIPLES -->
+<div class="section dark" id="principles">
+  <div class="wrap">
+    <div class="rv"><div class="eyebrow wh">Foundation Values</div><h2 class="h2 wh">Eight Operational Principles</h2><p class="lead wh">The principles that underpin every procedure in the Meliha Dairy Farm SOP Master Handbook.</p></div>
+    <div class="prin-grid rv2">
+      <div class="prin"><div class="prin-icon">🌿</div><div class="prin-title">Organic Integrity</div><div class="prin-desc">Every procedure protects UAE organic certification. No compromise on antibiotic withdrawal, feed certification, or restricted chemical use.</div></div>
+      <div class="prin"><div class="prin-icon">🐄</div><div class="prin-title">Animal Welfare First</div><div class="prin-desc">The Five Freedoms framework governs all animal interactions. No animal left untreated — delayed treatment is a welfare violation.</div></div>
+      <div class="prin"><div class="prin-icon">📋</div><div class="prin-title">Document Everything</div><div class="prin-desc">If it isn't recorded, it didn't happen. All procedures generate verifiable records retained for minimum 3 years for audit readiness.</div></div>
+      <div class="prin"><div class="prin-icon">🔁</div><div class="prin-title">Annual Review</div><div class="prin-desc">This handbook must be formally reviewed and republished every year before year-end. Annual review is mandatory.</div></div>
+      <div class="prin"><div class="prin-icon">⚡</div><div class="prin-title">Prevention Over Cure</div><div class="prin-desc">Biosecurity, nutrition, genetics, and cooling systems managed proactively to minimise disease and veterinary intervention.</div></div>
+      <div class="prin"><div class="prin-icon">🧪</div><div class="prin-title">Science-Based Decisions</div><div class="prin-desc">Milk KPIs, SCC monitoring, locomotion scoring, BCS assessments, and lab results guide all management actions.</div></div>
+      <div class="prin"><div class="prin-icon">🤝</div><div class="prin-title">Clear Accountability</div><div class="prin-desc">Every SOP defines Responsible, Accountable, Consulted, and Informed roles. Ownership is unambiguous at every level.</div></div>
+      <div class="prin"><div class="prin-icon">🏆</div><div class="prin-title">World-Class Standards</div><div class="prin-desc">As Guinness World Record holder for world's largest A2A2 cattle farm, Meliha maintains protocols that match its global distinction.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- TEAM PREVIEW -->
+<div class="section" id="team-preview">
+  <div class="wrap">
+    <div class="rv"><div class="eyebrow">Acknowledgements</div><h2 class="h2">SOP Authors &amp; Approvers</h2><p class="lead">Compiled by Meliha Dairy Farm's specialist operations team — each bringing over a decade of large-scale dairy expertise to these procedures.</p></div>
+    <div class="team-grid rv2">
+      <div class="tc primary">
+        <div class="tc-av av-g">AY</div>
+        <div class="tc-role">Farm Manager · Final Approver — All SOPs</div>
+        <div class="tc-name">Mr. Ayman Salah Bushara</div>
+        <div class="tc-title">Farm Manager — Meliha Dairy Farm, EKTIFA</div>
+        <div class="tc-exp">20+ Years Large Dairy Experience</div>
+        <div class="tc-desc">Overall strategic oversight, SOP framework governance, cross-departmental integration, and final sign-off authority. Extensive background in large-scale dairy farm engineering, operations management, and cooling system optimisation.</div>
+      </div>
+      <div class="tc">
+        <div class="tc-av av-g">SS</div>
+        <div class="tc-role">Veterinarian &amp; Operations Manager</div>
+        <div class="tc-name">Dr. Sirisaman Siriwardana P. Kankanamge</div>
+        <div class="tc-title">Senior Veterinarian / Operations Manager</div>
+        <div class="tc-exp">15+ Years Large Dairy</div>
+        <div class="tc-desc">Organic herd health, farm biosecurity, antibiotic-free milk protocols, milking parlour operations, cow cooling systems, and overall operational management.</div>
+      </div>
+      <div class="tc">
+        <div class="tc-av av-t">JK</div>
+        <div class="tc-role">Herd Manager · SOP Author</div>
+        <div class="tc-name">Dr. Janaka Rathna Kumara Weerasekara</div>
+        <div class="tc-title">Herd Manager</div>
+        <div class="tc-exp">15+ Years Large Dairy</div>
+        <div class="tc-desc">Reproductive management, AI protocols, animal welfare standards, herd movement procedures, calf rearing SOPs, and dry-off management.</div>
+      </div>
+      <div class="tc">
+        <div class="tc-av av-o">HM</div>
+        <div class="tc-role">Quality Assurance Specialist</div>
+        <div class="tc-name">Mr. Hasitha Madushan P. J. Bolangne</div>
+        <div class="tc-title">Quality Assurance Specialist</div>
+        <div class="tc-exp">10+ Years Large Dairy</div>
+        <div class="tc-desc">Farm biosecurity protocols, DELVO test, IDEXX SNAP, Aflatoxin M1 testing, and organic quality compliance procedures.</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:26px"><a href="team.html" class="btn-p" style="display:inline-flex">View Full Team →</a></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="ft">
+      <div class="ft-brand"><div class="ft-logo">Meliha Dairy Farm</div><div class="ft-sub">مزرعة مليحة للألبان — EKTIFA · Sharjah Government, UAE<br><span style="margin-top:8px;display:block;font-size:9.5px;color:rgba(245,240,232,.2)">🏆 Guinness World Record · World's Largest A2A2 Cattle Farm</span></div></div>
+      <div class="ft-meta">
+        <div class="fm"><div class="fm-k">Document</div><div class="fm-v">SOP Master Handbook</div></div>
+        <div class="fm"><div class="fm-k">Edition</div><div class="fm-v">1.0 — June 2026</div></div>
+        <div class="fm"><div class="fm-k">Classification</div><div class="fm-v">Internal — Confidential</div></div>
+        <div class="fm"><div class="fm-k">Farm Type</div><div class="fm-v">A2A2 · Organic</div></div>
+        <div class="fm"><div class="fm-k">Total SOPs</div><div class="fm-v">31 SOPs · 198 Pages</div></div>
+        <div class="fm"><div class="fm-k">CEO Endorsement</div><div class="fm-v">H.E. Dr. Eng. K.M. Al Tunaiji</div></div>
+      </div>
+    </div>
+    <div class="ft-div"></div>
+    <div class="ft-bot">
+      <div class="ft-copy">© 2026 Meliha Dairy Farm — EKTIFA · Sharjah Agricultural and Livestock Production Establishment · Internal — Confidential</div>
+      <div class="ft-nav"><a href="index.html">Home</a><a href="s1-biosecurity.html">Biosecurity</a><a href="s2-production.html">Production</a><a href="s3-genetics.html">Genetics</a><a href="s4-herdhealth.html">Herd Health</a><a href="s5-infrastructure.html">Infrastructure</a><a href="team.html">Team</a></div>
+    </div>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
